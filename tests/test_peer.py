@@ -26,11 +26,6 @@ from peerProcess import Peer
 MY_ID = 1001
 FILE_NAME = "thefile.dat"
 
-# These tests need the TODO stubs in peiceStore.py, neighborstate.py and
-# termination.py (Carson's and Eddy's tasks). Remove the @unittest.skip lines
-# below once those are filled in.
-NEEDS_STUBS = "waiting on Carson's and Eddy's TODO stubs"
-
 
 # Stands in for a NeighborConnection. Peer only uses these three things on a
 # connection, so that's all the fake needs.
@@ -106,7 +101,6 @@ class PeerTestCase(unittest.TestCase):
 
 # The spec says: after getting a neighbor's bitfield, send 'interested' if they
 # have a piece we don't, "Otherwise, it sends 'not interested' message."
-@unittest.skip(NEEDS_STUBS)
 class TestInterest(PeerTestCase):
     # We have the whole file, and the neighbor's bitfield only has piece 0,
     # which we already have. Nothing new, so we must send NOT_INTERESTED.
@@ -143,7 +137,6 @@ class TestInterest(PeerTestCase):
         self.assertEqual(conn.interest_messages(), [INTERESTED])
 
 
-@unittest.skip(NEEDS_STUBS)
 class TestRequests(PeerTestCase):
     # Two neighbors have the only piece we need. When both unchoke us, only
     # the first should get a REQUEST. Asking both would download the same
@@ -206,7 +199,6 @@ class TestRequests(PeerTestCase):
         self.assertTrue(self.peer.store.is_complete())
 
 
-@unittest.skip(NEEDS_STUBS)
 class TestChoking(PeerTestCase):
     # A neighbor we're choking asks for a piece. The spec says we ignore it.
     # Once we unchoke them, the same request should get the piece.

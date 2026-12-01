@@ -2,3 +2,8 @@ venv/
 .idea/
 .env
 __pycache__/
+
+# demo output: peer folders (the 20 MB file) and log files
+peer_*/
+log_peer_*.log
+docker_demo/
