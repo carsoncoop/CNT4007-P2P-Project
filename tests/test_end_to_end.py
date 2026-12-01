@@ -41,10 +41,6 @@ def free_port():
     return port
 
 
-# This needs the TODO stubs in peiceStore.py, neighborstate.py and
-# termination.py (Carson's and Eddy's tasks). Remove this skip once those
-# are filled in.
-@unittest.skip("waiting on Carson's and Eddy's TODO stubs")
 class TestEndToEnd(unittest.TestCase):
     def test_every_peer_gets_the_whole_file(self):
         with tempfile.TemporaryDirectory() as work:

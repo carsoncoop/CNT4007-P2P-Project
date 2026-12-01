@@ -1,0 +1,63 @@
+# docker-compose.yml
+#
+# Runs the demo on 6 Docker containers, one peer each. Each container is
+# its own machine with its own hostname (peer1001 ... peer1006), its own IP
+# address, and its own working folder (docker_demo/<peerID>/ on the host).
+# The code folder is shared read-only.
+#
+# Use docker/run_demo.sh to run it. It sets up the folders and the 20 MB file first.
+services:
+  peer1001:
+    image: python:3.11-slim
+    hostname: peer1001
+    volumes:
+      - ./:/code:ro
+      - ./docker_demo/1001:/work
+    working_dir: /work
+    # start the peers in PeerInfo.cfg order, 1 second apart
+    command: sh -c "sleep 0 && python3 /code/peerProcess.py 1001"
+  peer1002:
+    image: python:3.11-slim
+    hostname: peer1002
+    volumes:
+      - ./:/code:ro
+      - ./docker_demo/1002:/work
+    working_dir: /work
+    # start the peers in PeerInfo.cfg order, 1 second apart
+    command: sh -c "sleep 1 && python3 /code/peerProcess.py 1002"
+  peer1003:
+    image: python:3.11-slim
+    hostname: peer1003
+    volumes:
+      - ./:/code:ro
+      - ./docker_demo/1003:/work
+    working_dir: /work
+    # start the peers in PeerInfo.cfg order, 1 second apart
+    command: sh -c "sleep 2 && python3 /code/peerProcess.py 1003"
+  peer1004:
+    image: python:3.11-slim
+    hostname: peer1004
+    volumes:
+      - ./:/code:ro
+      - ./docker_demo/1004:/work
+    working_dir: /work
+    # start the peers in PeerInfo.cfg order, 1 second apart
+    command: sh -c "sleep 3 && python3 /code/peerProcess.py 1004"
+  peer1005:
+    image: python:3.11-slim
+    hostname: peer1005
+    volumes:
+      - ./:/code:ro
+      - ./docker_demo/1005:/work
+    working_dir: /work
+    # start the peers in PeerInfo.cfg order, 1 second apart
+    command: sh -c "sleep 4 && python3 /code/peerProcess.py 1005"
+  peer1006:
+    image: python:3.11-slim
+    hostname: peer1006
+    volumes:
+      - ./:/code:ro
+      - ./docker_demo/1006:/work
+    working_dir: /work
+    # start the peers in PeerInfo.cfg order, 1 second apart
+    command: sh -c "sleep 5 && python3 /code/peerProcess.py 1006"

@@ -21,10 +21,6 @@
 #   NeighborState (neighborstate.py) - what we know about each neighbor
 #   TerminationTracker (termination.py) - knows when everyone is done
 #
-# NOTE: some of these calls go to TODO stubs that Carson and Eddy still need
-# to fill in (marked "TODO (Carson)" / "TODO (Eddy)" in peiceStore.py,
-# neighborstate.py and termination.py). Until then this program won't run.
-#
 # The Peer class below connects all of them. It's the "listener" for the
 # network code, so every message from every neighbor ends up in
 # Peer.on_message(), which decides what to do with it.
